@@ -136,8 +136,8 @@ export default function PregnancyPage() {
                 <div>
                   <p className="text-xs font-semibold tracking-[0.08em] text-ink-subtle uppercase">Weekly guide</p>
                   <h2 className="font-serif text-3xl text-ink">
-                    Week {g.week}
-                    {g.week === Math.max(4, weeks.filter((w) => w <= p.week).at(-1) ?? 4) && <span className="ml-2 align-middle text-sm font-sans font-medium text-sand-ink">· you are here</span>}
+                    {weeks[idx + 1] && weeks[idx + 1] - g.week > 1 ? `Weeks ${g.week}–${weeks[idx + 1] - 1}` : `Week ${g.week}`}
+                    {p.week >= g.week && (!weeks[idx + 1] || p.week < weeks[idx + 1]) && <span className="ml-2 align-middle text-sm font-sans font-medium text-sand-ink">· you are here</span>}
                   </h2>
                 </div>
                 <div className="flex gap-1">
