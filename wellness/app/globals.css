@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+/*
+ * Wren design tokens
+ * ------------------------------------------------------------------
+ * Brand palette (raw):
+ *   Warm Ivory #FAF7F2 · Soft Blush #F2DFDD · Dusty Rose #C98E95
+ *   Sage Green #A9B9A5 · Deep Forest #344C43 · Muted Lavender #D9D3E8
+ *   Warm Sand #E8D9C8 · Charcoal #343536 · White #FFFFFF
+ *
+ * The raw accents (rose, sage, lavender) are too light for text on
+ * ivory, so each has an "-ink" companion tuned to ≥ 4.5:1 for text
+ * and icons. Raw tones are used for fills, markers and decoration.
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f4efe7;
+  --surface-3: #ece5da;
+  --ink: #343536;
+  --ink-muted: #5c5e5c;
+  --ink-subtle: #6f716e;
+  --line: #e6dfd4;
+  --line-strong: #cfc6b8;
+
+  --primary: #344c43;
+  --primary-hover: #2a3f37;
+  --on-primary: #ffffff;
+  --primary-soft: #e3ebe4;
+
+  --blush: #f2dfdd;
+  --rose: #c98e95;
+  --rose-ink: #8b4b54;
+  --sage: #a9b9a5;
+  --sage-ink: #4b6648;
+  --lavender: #d9d3e8;
+  --lavender-ink: #5c5280;
+  --sand: #e8d9c8;
+  --sand-ink: #7a5a35;
+
+  --tint-blush: #f8ecea;
+  --tint-sage: #eaf0e8;
+  --tint-lavender: #efecf6;
+  --tint-sand: #f4ece2;
+
+  /* Semantic */
+  --success: #2f6b48;
+  --success-bg: #e4f1e8;
+  --warning: #855a0c;
+  --warning-bg: #f8edd5;
+  --error: #a23b35;
+  --error-bg: #f8e3e1;
+  --info: #305e80;
+  --info-bg: #e3edf5;
+  --caution: #7f3f1f;
+  --caution-bg: #f6e5da;
+
+  /* Cycle phases */
+  --phase-menstrual: #c98e95;
+  --phase-follicular: #a9b9a5;
+  --phase-ovulation: #8c80b4;
+  --phase-luteal: #d9bf9c;
+
+  --shadow-color: 52 53 54;
+  --ring: #344c43;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141a18;
+  --surface: #1c2421;
+  --surface-2: #222b28;
+  --surface-3: #2a3430;
+  --ink: #eee9e1;
+  --ink-muted: #bdb8ae;
+  --ink-subtle: #a39f96;
+  --line: #313b37;
+  --line-strong: #46524d;
+
+  --primary: #b5cdbd;
+  --primary-hover: #c9dccf;
+  --on-primary: #14201b;
+  --primary-soft: #26342e;
+
+  --blush: #4a3537;
+  --rose: #d6a0a6;
+  --rose-ink: #e7b7bc;
+  --sage: #8ea58a;
+  --sage-ink: #b8cdb4;
+  --lavender: #3d3753;
+  --lavender-ink: #c8bfe6;
+  --sand: #4a3f32;
+  --sand-ink: #e2c9a6;
+
+  --tint-blush: #2b2224;
+  --tint-sage: #1f2b24;
+  --tint-lavender: #25222f;
+  --tint-sand: #2a251f;
+
+  --success: #8fd0a7;
+  --success-bg: #1d3327;
+  --warning: #e7c37a;
+  --warning-bg: #352c18;
+  --error: #f0a39d;
+  --error-bg: #3a2221;
+  --info: #9cc5e6;
+  --info-bg: #1d2d3a;
+  --caution: #efb596;
+  --caution-bg: #3a2a21;
+
+  --phase-menstrual: #d6a0a6;
+  --phase-follicular: #8ea58a;
+  --phase-ovulation: #a99fd0;
+  --phase-luteal: #c7ab86;
+
+  --shadow-color: 0 0 0;
+  --ring: #b5cdbd;
+}
+
+/* Optional higher-contrast mode (Accessibility settings) */
+:root[data-contrast="more"] {
+  --ink-muted: #3f413f;
+  --ink-subtle: #4a4c4a;
+  --line: #bdb3a4;
+  --line-strong: #8f8676;
+}
+:root[data-theme="dark"][data-contrast="more"] {
+  --ink-muted: #dcd7ce;
+  --ink-subtle: #cfcac1;
+  --line: #56625d;
+  --line-strong: #7a8782;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
+  --color-rose-ink: var(--rose-ink);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-lavender: var(--lavender);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-sand: var(--sand);
+  --color-sand-ink: var(--sand-ink);
+  --color-tint-blush: var(--tint-blush);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-lavender: var(--tint-lavender);
+  --color-tint-sand: var(--tint-sand);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-phase-menstrual: var(--phase-menstrual);
+  --color-phase-follicular: var(--phase-follicular);
+  --color-phase-ovulation: var(--phase-ovulation);
+  --color-phase-luteal: var(--phase-luteal);
+
+  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-xl2: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 4px 16px -4px rgb(var(--shadow-color) / 0.06);
+  --shadow-lift: 0 2px 4px rgb(var(--shadow-color) / 0.05), 0 16px 40px -12px rgb(var(--shadow-color) / 0.16);
+}
+
+/* Type scale tied to the user's text-size preference */
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text-size="large"] { font-size: 112.5%; }
+html[data-text-size="xlarge"] { font-size: 125%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* Focus: always visible for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+/* Range input (slider) */
+input[type="range"].wren-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].wren-range::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--track-fill, var(--primary)) 0 var(--fill, 50%), var(--surface-3) var(--fill, 50%) 100%);
+}
+input[type="range"].wren-range::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+input[type="range"].wren-range::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--track-fill, var(--primary));
+}
+input[type="range"].wren-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--track-fill, var(--primary));
+  box-shadow: 0 2px 6px rgb(var(--shadow-color) / 0.18);
+}
+input[type="range"].wren-range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--track-fill, var(--primary));
+}
+
+/* Organic grain texture used sparingly on hero surfaces */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  border-radius: inherit;
+}
+:root[data-theme="dark"] .grain::after { mix-blend-mode: screen; opacity: 0.15; }
+
+/* Scrollbar-free horizontal rails */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Safe-area padding for the mobile bottom nav */
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+
+/* Privacy screen: blur content when the tab loses focus (opt-in) */
+html[data-privacy-blur="on"] .privacy-guard {
+  filter: blur(18px);
+  transition: filter 120ms ease;
+}
+
+/* Reduced motion: honour the OS setting and the in-app override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion="on"] *,
+html[data-reduce-motion="on"] *::before,
+html[data-reduce-motion="on"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes wren-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: wren-fade-up 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes wren-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: wren-shimmer 1.6s linear infinite;
+}
+
+/* Print: only the printable summary is shown */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area {
+    position: absolute !important;
+    inset: 0 !important;
+    padding: 24px !important;
+    background: #fff !important;
+    color: #222 !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .no-print { display: none !important; }
+}
