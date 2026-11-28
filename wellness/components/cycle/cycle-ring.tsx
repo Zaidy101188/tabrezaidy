@@ -106,7 +106,7 @@ export function CycleRing({
             <>
               <span className="text-xs font-semibold tracking-[0.1em] text-ink-subtle uppercase">Cycle day</span>
               <span className={cn("font-serif leading-none text-ink", size > 220 ? "text-6xl" : "text-5xl")}>{day}</span>
-              {current && <span className="mt-1.5 text-sm text-ink-muted">{PHASE_INFO[current].label.replace(" (estimated)", "")} phase</span>}
+              {current && size >= 180 && <span className="mt-1.5 text-sm text-ink-muted">{PHASE_INFO[current].label.replace(" (estimated)", "")} phase</span>}
             </>
           ) : (
             <span className="max-w-[60%] text-sm text-ink-muted">Log a period to see your cycle</span>

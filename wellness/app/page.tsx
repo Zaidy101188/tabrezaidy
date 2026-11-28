@@ -136,13 +136,13 @@ export default function Landing() {
             </div>
             <div className="relative mx-auto">
               <div aria-hidden className="absolute -inset-10 rounded-full bg-gradient-to-br from-tint-blush via-transparent to-tint-sage blur-2xl" />
-              <PhonePreview className="relative rotate-[-3deg]" />
-              <div aria-hidden className="absolute top-56 -left-44 hidden w-52 rotate-[4deg] xl:block rounded-2xl bg-surface p-4 shadow-lift">
+              <PhonePreview className="relative" scale={0.68} />
+              <div aria-hidden className="absolute top-[330px] -left-60 hidden w-52 rotate-[-3deg] xl:block rounded-2xl bg-surface p-4 shadow-lift">
                 <p className="text-[0.7rem] font-semibold tracking-wide text-lavender-ink uppercase">Insight</p>
                 <p className="mt-1 text-sm leading-snug text-ink">On days after 7+ hours of sleep, you logged more energy.</p>
                 <p className="mt-1.5 text-[0.65rem] text-ink-subtle">A pattern, not a cause.</p>
               </div>
-              <div aria-hidden className="absolute -right-10 bottom-16 hidden rounded-2xl bg-surface px-4 py-3 shadow-lift sm:block">
+              <div aria-hidden className="absolute -right-14 -bottom-5 hidden rounded-2xl bg-surface px-4 py-3 shadow-lift sm:block">
                 <p className="flex items-center gap-2 text-sm font-medium text-ink">
                   <Lock className="h-4 w-4 text-sage-ink" /> Your data stays yours
                 </p>
