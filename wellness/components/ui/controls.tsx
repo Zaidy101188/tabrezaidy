@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { Check, Plus } from "lucide-react";
 import type { Mood } from "@/types";
 import { MOODS } from "@/lib/constants";
@@ -79,6 +79,16 @@ export function ProgressBar({ value, label, color = "var(--primary)", className,
 /* ------------------------------------------------------------------ */
 /* Slider                                                               */
 /* ------------------------------------------------------------------ */
+/**
+ * Custom pointer-driven slider (WAI-ARIA "slider" pattern).
+ *
+ * Replaces <input type="range">, whose behaviour differs across
+ * browsers: iOS Safari ignores taps on the track and only moves when
+ * the thumb itself is dragged. This version responds to taps and drags
+ * anywhere on the track (mouse, touch, pen), follows the pointer
+ * smoothly while dragging and snaps to the nearest step on release.
+ * Keyboard: arrows, Page Up/Down, Home, End.
+ */
 export function Slider({
   label,
   value,
@@ -89,7 +99,7 @@ export function Slider({
   lowLabel,
   highLabel,
   valueText,
-  color,
+  color = "var(--primary)",
   icon,
 }: {
   label: string;
@@ -104,34 +114,106 @@ export function Slider({
   color?: string;
   icon?: ReactNode;
 }) {
-  const id = useId();
-  const v = value ?? Math.round((min + max) / 2);
-  const fill = ((v - min) / (max - min)) * 100;
+  const labelId = useId();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<number | null>(null); // 0..1 while dragging
+
+  const range = max - min;
+  const decimals = (String(step).split(".")[1] ?? "").length;
+  const snap = (raw: number) => Math.min(max, Math.max(min, Number((Math.round((raw - min) / step) * step + min).toFixed(decimals))));
+  const v = value === undefined ? snap((min + max) / 2) : value;
   const text = valueText ? valueText(v) : String(v);
+  const fraction = drag ?? (value === undefined ? 0.5 : (v - min) / range);
+  const steps = Math.round(range / step);
+
+  const fractionAt = (clientX: number) => {
+    const r = trackRef.current!.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  };
+  const commit = (f: number) => {
+    const next = snap(min + f * range);
+    if (next !== value) onChange(next);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    trackRef.current!.setPointerCapture(e.pointerId);
+    const f = fractionAt(e.clientX);
+    setDrag(f);
+    commit(f);
+    thumbRef.current?.focus({ preventScroll: true });
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (drag === null) return;
+    const f = fractionAt(e.clientX);
+    setDrag(f);
+    commit(f);
+  };
+  const end = () => setDrag(null);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const big = Math.max(step, step * Math.ceil(steps / 5));
+    const map: Record<string, number> = {
+      ArrowRight: v + step,
+      ArrowUp: v + step,
+      ArrowLeft: v - step,
+      ArrowDown: v - step,
+      PageUp: v + big,
+      PageDown: v - big,
+      Home: min,
+      End: max,
+    };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    onChange(snap(map[e.key]));
+  };
+
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
+        <span id={labelId} className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
           {icon}
           {label}
-        </label>
+        </span>
         <span className={cn("text-sm tabular-nums", value === undefined ? "text-ink-subtle" : "font-semibold text-ink")} aria-hidden>
           {value === undefined ? "Not set" : text}
         </span>
       </div>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={v}
-        aria-valuetext={value === undefined ? "Not set" : text}
-        onChange={(e) => onChange(Number(e.target.value))}
-        onClick={(e) => onChange(Number((e.target as HTMLInputElement).value))}
-        className="wren-range"
-        style={{ ["--fill" as string]: `${value === undefined ? 0 : fill}%`, ["--track-fill" as string]: color }}
-      />
+      <div
+        ref={trackRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onLostPointerCapture={end}
+        className="relative flex h-11 cursor-pointer touch-none items-center select-none"
+      >
+        <div className="relative h-2 w-full rounded-full bg-surface-3">
+          {value !== undefined && <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${fraction * 100}%`, background: color }} />}
+          {steps <= 10 &&
+            Array.from({ length: steps + 1 }).map((_, i) => (
+              <span key={i} aria-hidden className="absolute top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-subtle/40" style={{ left: `${(i / steps) * 100}%` }} />
+            ))}
+        </div>
+        <div
+          ref={thumbRef}
+          role="slider"
+          tabIndex={0}
+          aria-labelledby={labelId}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={value === undefined ? undefined : v}
+          aria-valuetext={value === undefined ? "Not set" : text}
+          onKeyDown={onKeyDown}
+          className={cn(
+            "absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-surface shadow-[0_2px_6px_rgb(var(--shadow-color)/0.18)] focus-visible:outline-2 focus-visible:outline-offset-2",
+            drag === null ? "transition-[left] duration-150 ease-out" : "scale-110",
+          )}
+          style={{ left: `${fraction * 100}%`, borderColor: value === undefined ? "var(--line-strong)" : color }}
+        />
+      </div>
       {(lowLabel || highLabel) && (
         <div className="-mt-1 flex justify-between text-xs text-ink-subtle" aria-hidden>
           <span>{lowLabel}</span>

@@ -213,54 +213,11 @@ p { text-wrap: pretty; }
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 0.5rem;
 }
 
 ::selection {
   background: var(--lavender);
   color: var(--ink);
-}
-
-/* Range input (slider) */
-input[type="range"].wren-range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 2.75rem;
-  background: transparent;
-  cursor: pointer;
-}
-input[type="range"].wren-range::-webkit-slider-runnable-track {
-  height: 0.5rem;
-  border-radius: 999px;
-  background: linear-gradient(to right, var(--track-fill, var(--primary)) 0 var(--fill, 50%), var(--surface-3) var(--fill, 50%) 100%);
-}
-input[type="range"].wren-range::-moz-range-track {
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--surface-3);
-}
-input[type="range"].wren-range::-moz-range-progress {
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--track-fill, var(--primary));
-}
-input[type="range"].wren-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: -0.5rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--track-fill, var(--primary));
-  box-shadow: 0 2px 6px rgb(var(--shadow-color) / 0.18);
-}
-input[type="range"].wren-range::-moz-range-thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--track-fill, var(--primary));
 }
 
 /* Organic grain texture used sparingly on hero surfaces */
