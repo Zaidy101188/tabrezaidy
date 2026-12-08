@@ -346,16 +346,16 @@
         popIn(blob(c, C.peach, [540, 540], [W * 0.88, H * 0.8], 55, 2), 0.2, 0.9);
         popIn(blob(c, C.gold, [240, 240], [W * 0.8, H * 0.18], 50, 3), 0.4, 0.9);
 
-        var ring = shape(c, "Ring", [W / 2, H / 2 - 10]);
+        var ring = shape(c, "Ring", [W / 2, H / 2 - 200]);
         var G = newGroup(ring, "ring");
-        addTo(G, "ADBE Vector Shape - Ellipse").property("ADBE Vector Ellipse Size").setValue([640, 640]);
-        strokeOn(G, C.green, 5);
+        addTo(G, "ADBE Vector Shape - Ellipse").property("ADBE Vector Ellipse Size").setValue([170, 170]);
+        strokeOn(G, C.green, 4);
         var tr = addTo(G, "ADBE Vector Filter - Trim");
         anim(tr.property("ADBE Vector Trim End"), [[0.3, 0], [1.8, 100]], 85, 30);
         ring.transform.rotation.expression = "time * 25";
 
         // leaf mark
-        var leaf = shape(c, "Leaf Mark", [W / 2, H / 2 - 150]);
+        var leaf = shape(c, "Leaf Mark", [W / 2, H / 2 - 200]);
         var L1 = ellipseG(leaf, "leafR", [46, 100], C.sage, [26, 0]);
         gXf(L1).property("ADBE Vector Rotation").setValue(35);
         var L2 = ellipseG(leaf, "leafL", [46, 100], C.green, [-26, 0]);
@@ -375,6 +375,7 @@
 
         var all = [leaf, logo, line, sub];
         for (var i = 0; i < all.length; i++) { exitUp(all[i], 5.1 + i * 0.05, 0.5); }
+        exitUp(ring, 5.1, 0.5);
         enableMotionBlur(c);
         return c;
     }
@@ -571,12 +572,12 @@
     function sceneCTA() {
         var c = mkComp("07_CTA", 6);
         bg(c, C.green, C.greenDark);
-        blob(c, C.sage, [700, 700], [W * 0.1, H * 0.9], 25, 9);
+        blob(c, C.sage, [700, 700], [W * 0.55, H * 1.1], 20, 9);
         blob(c, C.peach, [380, 380], [W * 0.92, H * 0.12], 35, 10);
 
         var px = W * 0.26, py = H * 0.54;
         var ped = shape(c, "Pedestal", [px, py]);
-        ellipseG(ped, "c", [560, 560], C.cream, null, 14);
+        ellipseG(ped, "c", [580, 580], C.cream, null, 95);
         popIn(ped, 0.0, 0.8);
         var prod = product(c, [px, py], 88);
         popIn(prod, 0.1, 0.8, 106);
