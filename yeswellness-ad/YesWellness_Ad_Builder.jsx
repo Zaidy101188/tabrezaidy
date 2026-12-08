@@ -44,7 +44,11 @@
         url: "www.yeswellness.com",
 
         productImage: "",   // optional: full path to a transparent PNG of the product, e.g. "~/Desktop/bottle.png"
-        music: "",          // optional: full path to a 60s music track (mp3/wav)
+        // Music: "Free as Can Be" - Magnus Ringblom (Epidemic Sound, 60s edit, WAV).
+        // The script looks for it here first, then next to this .jsx, then in ~/Downloads,
+        // and finally asks you to pick the file. Set to "" to build without music.
+        music: "~/Desktop/ES_Free as Can Be - Magnus Ringblom (Version 3256bdfc) - fullmix_high_quality.wav",
+        musicSearchPrefix: "ES_Free as Can Be",
         fontBold: "Poppins-Bold",       // PostScript names; falls back automatically if missing
         fontRegular: "Poppins-Regular",
         fallbackBold: "Arial-BoldMT",
@@ -627,6 +631,25 @@
         l.motionBlur = true;
     }
 
+    function findMusic() {
+        var f = new File(CFG.music);
+        if (f.exists) { return f; }
+        var dirs = [];
+        try { dirs.push(new File($.fileName).parent); } catch (e) {}
+        dirs.push(new Folder("~/Downloads"));
+        dirs.push(new Folder("~/Desktop"));
+        for (var i = 0; i < dirs.length; i++) {
+            if (!dirs[i] || !dirs[i].exists) { continue; }
+            var hits = dirs[i].getFiles(function (x) {
+                return (x instanceof File) && decodeURI(x.name).indexOf(CFG.musicSearchPrefix) === 0 &&
+                       /\.(wav|mp3|aif|aiff|m4a)$/i.test(x.name);
+            });
+            if (hits && hits.length) { return hits[0]; }
+        }
+        var picked = File.openDialog("Select the music track for the YesWellness ad (Cancel = no music)");
+        return picked || null;
+    }
+
     function build() {
         FB = pickFont(CFG.fontBold, CFG.fallbackBold);
         FR = pickFont(CFG.fontRegular, CFG.fallbackRegular);
@@ -648,8 +671,8 @@
         master.motionBlur = true;
 
         if (CFG.music) {
-            var mf = new File(CFG.music);
-            if (mf.exists) {
+            var mf = findMusic();
+            if (mf) {
                 var mi = app.project.importFile(new ImportOptions(mf));
                 mi.parentFolder = FOLDER;
                 var ml = master.layers.add(mi);
